@@ -8,6 +8,9 @@
 #pragma comment(lib, "opengl32.lib")
 #pragma comment(lib, "glu32.lib")
 
+const float KORAK = 3.14 / 8;
+const float TEX_STEP = 1.0 / 16;
+
 CGLRenderer::CGLRenderer(void)
 {
 	this->angle_v = 0;
@@ -214,77 +217,76 @@ void CGLRenderer::DrawAxis()
 void CGLRenderer::DrawSide()
 {
 	float step = 4;
-	//1/16=0.0625
-	const float texStep = 0.0625;
+	const float texStep = 1.0 / 16;
 	glColor3f(1, 1, 1);
 
 	glBegin(GL_QUADS);
-		glNormal3f(0, 0, 1);
+	glNormal3f(0, 0, 1);
 
-		//prva kolona
-		glTexCoord2f(0, 7 * texStep); glVertex3f(0, 0, 0);
-		glTexCoord2f(0, 2 * texStep); glVertex3f(0, 5 * step, 0);
-		//dijagonala
-		glTexCoord2f(texStep, texStep); glVertex3f(step, 6 * step, 0);
-		glTexCoord2f(texStep, 7 * texStep); glVertex3f(step, 0, 0);
+	//prva kolona
+	glTexCoord2f(0, 7 * texStep); glVertex3f(0, 0, 0);
+	glTexCoord2f(0, 2 * texStep); glVertex3f(0, 5 * step, 0);
+	//dijagonala
+	glTexCoord2f(texStep, texStep); glVertex3f(step, 6 * step, 0);
+	glTexCoord2f(texStep, 7 * texStep); glVertex3f(step, 0, 0);
 
-		//druga kolona
-		glTexCoord2f(texStep, 6 * texStep); glVertex3f(step, step, 0);
-		glTexCoord2f(texStep, texStep); glVertex3f(step, 6 * step, 0);
-		//dijagonala
-		glTexCoord2f(2 * texStep, 0); glVertex3f(2 * step, 7 * step, 0);
-		glTexCoord2f(2 * texStep, 5 * texStep); glVertex3f(2 * step, 2 * step, 0);
+	//druga kolona
+	glTexCoord2f(texStep, 6 * texStep); glVertex3f(step, step, 0);
+	glTexCoord2f(texStep, texStep); glVertex3f(step, 6 * step, 0);
+	//dijagonala
+	glTexCoord2f(2 * texStep, 0); glVertex3f(2 * step, 7 * step, 0);
+	glTexCoord2f(2 * texStep, 5 * texStep); glVertex3f(2 * step, 2 * step, 0);
 
-		//treca kolona
-		glTexCoord2f(2 * texStep, 5 * texStep); glVertex3f(2 * step, 2 * step, 0);
-		glTexCoord2f(2 * texStep, 0); glVertex3f(2 * step, 7 * step, 0);
-		glTexCoord2f(3 * texStep, 0); glVertex3f(3 * step, 7 * step, 0);
-		glTexCoord2f(3 * texStep, 5 * texStep); glVertex3f(3 * step, 2 * step, 0);
+	//treca kolona
+	glTexCoord2f(2 * texStep, 5 * texStep); glVertex3f(2 * step, 2 * step, 0);
+	glTexCoord2f(2 * texStep, 0); glVertex3f(2 * step, 7 * step, 0);
+	glTexCoord2f(3 * texStep, 0); glVertex3f(3 * step, 7 * step, 0);
+	glTexCoord2f(3 * texStep, 5 * texStep); glVertex3f(3 * step, 2 * step, 0);
 
-		//cetvrta kolona
-		glTexCoord2f(3 * texStep, 5 * texStep); glVertex3f(3 * step, 2 * step, 0);
-		glTexCoord2f(3 * texStep, 0); glVertex3f(3 * step, 7 * step, 0);
-		//dijagonala
-		glTexCoord2f(4 * texStep, 0); glVertex3f(4 * step, 7 * step, 0);
-		glTexCoord2f(4 * texStep, 6 * texStep); glVertex3f(4 * step, 1 * step, 0);
+	//cetvrta kolona
+	glTexCoord2f(3 * texStep, 5 * texStep); glVertex3f(3 * step, 2 * step, 0);
+	glTexCoord2f(3 * texStep, 0); glVertex3f(3 * step, 7 * step, 0);
+	//dijagonala
+	glTexCoord2f(4 * texStep, 0); glVertex3f(4 * step, 7 * step, 0);
+	glTexCoord2f(4 * texStep, 6 * texStep); glVertex3f(4 * step, 1 * step, 0);
 
-		// sanduk
-		// izmedju tockova, prva dva polja
-		glTexCoord2f(4 * texStep, 7 * texStep); glVertex3f(4 * step, 0, 0);
-		glTexCoord2f(4 * texStep, 4 * texStep); glVertex3f(4 * step, 3 * step, 0);
-		glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(6 * step, 3 * step, 0);
-		glTexCoord2f(6 * texStep, 7 * texStep); glVertex3f(6 * step, 0, 0);
+	// sanduk
+	// izmedju tockova, prva dva polja
+	glTexCoord2f(4 * texStep, 7 * texStep); glVertex3f(4 * step, 0, 0);
+	glTexCoord2f(4 * texStep, 4 * texStep); glVertex3f(4 * step, 3 * step, 0);
+	glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(6 * step, 3 * step, 0);
+	glTexCoord2f(6 * texStep, 7 * texStep); glVertex3f(6 * step, 0, 0);
 
-		// izmedju tockova, druga dva polja (isti deo teksture)
-		glTexCoord2f(4 * texStep, 7 * texStep); glVertex3f(6 * step, 0, 0);
-		glTexCoord2f(4 * texStep, 4 * texStep); glVertex3f(6 * step, 3 * step, 0);
-		glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(8 * step, 3 * step, 0);
-		glTexCoord2f(6 * texStep, 7 * texStep); glVertex3f(8 * step, 0, 0);
+	// izmedju tockova, druga dva polja (isti deo teksture)
+	glTexCoord2f(4 * texStep, 7 * texStep); glVertex3f(6 * step, 0, 0);
+	glTexCoord2f(4 * texStep, 4 * texStep); glVertex3f(6 * step, 3 * step, 0);
+	glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(8 * step, 3 * step, 0);
+	glTexCoord2f(6 * texStep, 7 * texStep); glVertex3f(8 * step, 0, 0);
 
-		//zadnji tocak
-		//dijagonala tocak levo
-		glTexCoord2f(6 * texStep, 6 * texStep); glVertex3f(8 * step, 1 * step, 0);
-		glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(8 * step, 3 * step, 0);
-		glTexCoord2f(7 * texStep, 4 * texStep); glVertex3f(9 * step, 3 * step, 0);
-		glTexCoord2f(7 * texStep, 5 * texStep); glVertex3f(9 * step, 2 * step, 0);
+	//zadnji tocak
+	//dijagonala tocak levo
+	glTexCoord2f(6 * texStep, 6 * texStep); glVertex3f(8 * step, 1 * step, 0);
+	glTexCoord2f(6 * texStep, 4 * texStep); glVertex3f(8 * step, 3 * step, 0);
+	glTexCoord2f(7 * texStep, 4 * texStep); glVertex3f(9 * step, 3 * step, 0);
+	glTexCoord2f(7 * texStep, 5 * texStep); glVertex3f(9 * step, 2 * step, 0);
 
-		//iznad tocka
-		glTexCoord2f(7 * texStep, 5 * texStep); glVertex3f(9 * step, 2 * step, 0);
-		glTexCoord2f(7 * texStep, 4 * texStep); glVertex3f(9 * step, 3 * step, 0);
-		glTexCoord2f(8 * texStep, 4 * texStep); glVertex3f(10 * step, 3 * step, 0);
-		glTexCoord2f(8 * texStep, 5 * texStep); glVertex3f(10 * step, 2 * step, 0);
+	//iznad tocka
+	glTexCoord2f(7 * texStep, 5 * texStep); glVertex3f(9 * step, 2 * step, 0);
+	glTexCoord2f(7 * texStep, 4 * texStep); glVertex3f(9 * step, 3 * step, 0);
+	glTexCoord2f(8 * texStep, 4 * texStep); glVertex3f(10 * step, 3 * step, 0);
+	glTexCoord2f(8 * texStep, 5 * texStep); glVertex3f(10 * step, 2 * step, 0);
 
-		//dijagonala tocak desno
-		glTexCoord2f(8 * texStep, 5 * texStep); glVertex3f(10 * step, 2 * step, 0);
-		glTexCoord2f(8 * texStep, 4 * texStep); glVertex3f(10 * step, 3 * step, 0);
-		glTexCoord2f(9 * texStep, 4 * texStep); glVertex3f(11 * step, 3 * step, 0);
-		glTexCoord2f(9 * texStep, 6 * texStep); glVertex3f(11 * step, 1 * step, 0);
+	//dijagonala tocak desno
+	glTexCoord2f(8 * texStep, 5 * texStep); glVertex3f(10 * step, 2 * step, 0);
+	glTexCoord2f(8 * texStep, 4 * texStep); glVertex3f(10 * step, 3 * step, 0);
+	glTexCoord2f(9 * texStep, 4 * texStep); glVertex3f(11 * step, 3 * step, 0);
+	glTexCoord2f(9 * texStep, 6 * texStep); glVertex3f(11 * step, 1 * step, 0);
 
-		//zadnji deo
-		glTexCoord2f(9 * texStep, 7 * texStep); glVertex3f(11 * step, 0, 0);
-		glTexCoord2f(9 * texStep, 4 * texStep); glVertex3f(11 * step, 3 * step, 0);
-		glTexCoord2f(14 * texStep, 4 * texStep); glVertex3f(16 * step, 3 * step, 0);
-		glTexCoord2f(14 * texStep, 7 * texStep); glVertex3f(16 * step, 0, 0);
+	//zadnji deo
+	glTexCoord2f(9 * texStep, 7 * texStep); glVertex3f(11 * step, 0, 0);
+	glTexCoord2f(9 * texStep, 4 * texStep); glVertex3f(11 * step, 3 * step, 0);
+	glTexCoord2f(14 * texStep, 4 * texStep); glVertex3f(16 * step, 3 * step, 0);
+	glTexCoord2f(14 * texStep, 7 * texStep); glVertex3f(16 * step, 0, 0);
 	glEnd();
 }
 
@@ -512,38 +514,27 @@ void CGLRenderer::DrawWheel()
 	glPopMatrix();
 }
 
+void Tacka(float radius, int i, int j)
+{
+	float x = cos(i * KORAK) * cos(j * KORAK);
+	float y = sin(i * KORAK);
+	float z = cos(i * KORAK) * sin(j * KORAK);
+
+	glNormal3f(x, y, z);
+	glTexCoord2f(1 - j * TEX_STEP, 1 - (i + 4) * TEX_STEP);
+	glVertex3f(radius * x, radius * y, radius * z);
+}
+
 void CGLRenderer::DrawSphere(float radius)
 {
-	float texStep = 0.0625;
-
-	const float RAD = 3.14 / 180;
-	float redovi = (180 * RAD) / 8;
-	float kolone = (360 * RAD) / 16;
-
-	int k1 = 16;
-	bool flag = false;
-	glBegin(GL_QUADS);
-	for (int i = -4; i < 4; i++)//16
+	for (int i = -4; i < 4; i++)
 	{
+		glBegin(GL_QUAD_STRIP);
 		for (int j = 0; j <= 16; j++)
 		{
-			glNormal3f(cos(i * redovi) * cos(j * kolone), sin(i * redovi), cos(i * redovi) * sin(j * kolone));
-			glTexCoord2f(16 - j * texStep, k1 * texStep);
-			glVertex3f(radius * cos(i * redovi) * cos(j * kolone), radius * sin(i * redovi), radius * cos(i * redovi) * sin(j * kolone));
-
-			glNormal3f(cos((i + 1) * redovi) * cos(j * kolone), sin((i + 1) * redovi), cos((i + 1) * redovi) * sin(j * kolone));
-			glTexCoord2f(16 - j * texStep, (k1 - 1) * texStep);
-			glVertex3f(radius * cos((i + 1) * redovi) * cos(j * kolone), radius * sin((i + 1) * redovi), radius * cos((i + 1) * redovi) * sin(j * kolone));
-
-			glNormal3f(cos((i + 1) * redovi) * cos((j + 1) * kolone), sin((i + 1) * redovi), cos((i + 1) * redovi) * sin((j + 1) * kolone));
-			glTexCoord2f(16 - (j + 1) * texStep, (k1 - 1) * texStep);
-			glVertex3f(radius * cos((i + 1) * redovi) * cos((j + 1) * kolone), radius * sin((i + 1) * redovi), radius * cos((i + 1) * redovi) * sin((j + 1) * kolone));
-
-			glNormal3f(cos(i * redovi) * cos((j + 1) * kolone), sin(i * redovi), cos(i * redovi) * sin((j + 1) * kolone));
-			glTexCoord2f(16 - (j + 1) * texStep, k1 * texStep);
-			glVertex3f(radius * cos(i * redovi) * cos((j + 1) * kolone), radius * sin(i * redovi), radius * cos(i * redovi) * sin((j + 1) * kolone));
+			Tacka(radius, i, j);
+			Tacka(radius, i + 1, j);
 		}
-		k1 -= 1;
+		glEnd();
 	}
-	glEnd();
 }
